@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Email Protection URL Decoder</title>
+<style>
+  body { font-family: system-ui; margin: 40px; background: #f7f7f7; }
+  input[type=text] { width: 80%; padding: 8px; }
+  button { padding: 8px 16px; margin-left: 8px; }
+  .result { margin-top: 20px; background: #fff; padding: 10px; border-radius: 6px; }
+</style>
+</head>
+<body>
+  <h1>Email Protection URL Decoder</h1>
+  <input id="urlInput" type="text" placeholder="Paste rewritten URL here">
+  <button onclick="decodeURL()">Decode</button>
+  <div id="output" class="result"></div>
+
+  <script>
+    function decodeURL() {
+      const input = document.getElementById('urlInput').value.trim();
+      try {
+        const url = new URL(input);
+        const params = url.searchParams;
+
+        // Look for known parameter names that hold the original URL
+        const originalEncoded =
+          params.get('url') || params.get('u') || params.get('a') || params.get('redirect');
+
+        if (originalEncoded) {
+          const decoded = decodeURIComponent(originalEncoded);
+          document.getElementById('output').innerHTML =
+            `<strong>Decoded URL:</strong> <a href="${decoded}" target="_blank">${decoded}</a>`;
+        } else {
+          document.getElementById('output').textContent = "No encoded URL parameter found.";
+        }
+      } catch (e) {
+        document.getElementById('output').textContent = "Invalid URL format.";
+      }
+    }
+  </script>
+</body>
+</html>
